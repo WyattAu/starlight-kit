@@ -1,0 +1,31 @@
+{
+  "name": "@wyatt/starlight-kit",
+  "version": "0.1.0",
+  "description": "Starlight plugin development kit — shared configuration, plugin factory, and boilerplate for Astro/Starlight plugins",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src/"
+  },
+  "keywords": [
+    "starlight",
+    "astro",
+    "plugin",
+    "documentation"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "peerDependencies": {
+    "astro": "^4.0.0",
+    "@astrojs/starlight": ">=0.20.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "astro": "^4.0.0",
+    "@astrojs/starlight": "^0.20.0"
+  }
+}
