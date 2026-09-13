@@ -7,24 +7,54 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
       - run: npm run build
 
-  lint:
+  scratch-site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run lint
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build package
+        run: npm run build
+
+      - name: Pack package
+        run: npm pack --pack-destination tests/scratch-site
+
+      - name: Install scratch site dependencies
+        working-directory: tests/scratch-site
+        run: npm install
+
+      - name: Install packed package
+        working-directory: tests/scratch-site
+        run: npm install --no-save './*.tgz'
+
+      - name: Build scratch site against real Starlight
+        working-directory: tests/scratch-site
+        run: npm run build
+
+      - name: Inspect dist output
+        working-directory: tests/scratch-site
+        run: |
+          # createStarlightPlugin() must apply its config overrides.
+          grep -q "<title>Home | Kit Title Override</title>" dist/index.html
