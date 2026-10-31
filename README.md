@@ -1,6 +1,6 @@
 # @wyatt/starlight-kit
 
-Starlight plugin development kit — shared configuration, plugin factory, and boilerplate for Astro/Starlight plugins.
+Starlight plugin development kit; shared configuration, plugin factory, and boilerplate for Astro/Starlight plugins.
 
 ## Installation
 
